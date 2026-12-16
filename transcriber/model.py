@@ -73,6 +73,21 @@ class Transcript:
         """The full transcript as plain text, one segment per line."""
         return "\n".join(seg.text.strip() for seg in self.segments if seg.text.strip())
 
+    @classmethod
+    def from_dict(cls, d: dict) -> "Transcript":
+        return cls(
+            language=d.get("language") or "",
+            duration=d.get("duration"),
+            model=d.get("model"),
+            segments=[
+                Segment(start=s["start"], end=s["end"], text=s.get("text", ""), speaker=s.get("speaker"),
+                        words=[Word(start=w["start"], end=w["end"], text=w["text"],
+                                    probability=w.get("probability"), speaker=w.get("speaker"))
+                               for w in s.get("words", [])])
+                for s in d.get("segments", [])
+            ],
+        )
+
     def to_dict(self) -> dict:
         return {
             "language": self.language,

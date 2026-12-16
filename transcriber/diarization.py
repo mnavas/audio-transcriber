@@ -73,15 +73,51 @@ def assign_speakers(segments: list[Segment], turns: list[Turn]) -> list[Segment]
     return segments
 
 
-class PyannoteDiarizer:
-    """Offline diarization via pyannote/speaker-diarization-3.1.
+TOKEN_FILE = os.path.expanduser("~/.config/audio-transcriber/hf_token")
 
-    Requires a Hugging Face token the first time (to download the gated model):
-    set ``HF_TOKEN`` in the environment. After the download the weights are cached
-    and no network is needed.
+
+def hf_token() -> Optional[str]:
+    """The Hugging Face token: environment first, then the app's token file."""
+    tok = os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_TOKEN")
+    if tok:
+        return tok.strip()
+    try:
+        with open(TOKEN_FILE, encoding="utf-8") as f:
+            return f.read().strip() or None
+    except OSError:
+        return None
+
+
+def save_hf_token(token: str) -> None:
+    os.makedirs(os.path.dirname(TOKEN_FILE), exist_ok=True)
+    fd = os.open(TOKEN_FILE, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write(token.strip())
+
+
+def _pyannote_major() -> int:
+    try:
+        from importlib.metadata import version
+        return int(version("pyannote.audio").split(".")[0])
+    except Exception:
+        return 3
+
+
+class DiarizationAccessError(RuntimeError):
+    """The gated speaker model couldn't be downloaded (no token / terms not accepted)."""
+
+
+class PyannoteDiarizer:
+    """Offline diarization via pyannote.
+
+    The model is gated on Hugging Face: the first run needs a token (``HF_TOKEN``
+    or the app's token file) from an account that accepted the model's terms.
+    After that download the weights are cached and no network is needed.
+    pyannote.audio 4 uses ``speaker-diarization-community-1``; 3.x uses 3.1.
     """
 
-    PIPELINE = "pyannote/speaker-diarization-3.1"
+    PIPELINE = ("pyannote/speaker-diarization-community-1" if _pyannote_major() >= 4
+                else "pyannote/speaker-diarization-3.1")
 
     def __init__(self, config: Config):
         self.config = config
@@ -89,7 +125,7 @@ class PyannoteDiarizer:
 
     def _load(self):
         if self._pipeline is None:
-            token = os.environ.get("HF_TOKEN") or os.environ.get("HUGGINGFACE_TOKEN")
+            token = hf_token()
             try:
                 from pyannote.audio import Pipeline
             except ImportError as exc:  # pragma: no cover - env-dependent
@@ -97,7 +133,18 @@ class PyannoteDiarizer:
                     "pyannote.audio is not installed. Install the ML extras:\n"
                     "  pip install -r requirements.txt"
                 ) from exc
-            self._pipeline = Pipeline.from_pretrained(self.PIPELINE, use_auth_token=token)
+            key = "token" if _pyannote_major() >= 4 else "use_auth_token"
+            try:
+                self._pipeline = Pipeline.from_pretrained(self.PIPELINE, **{key: token})
+            except Exception as exc:  # gated repo / bad token / offline before first download
+                raise DiarizationAccessError(
+                    f"Couldn't load the speaker model ({self.PIPELINE}). It needs a free Hugging Face "
+                    "token from an account that accepted the model's terms, the first time only.\n"
+                    f"Details: {exc}") from exc
+            if self._pipeline is None:
+                raise DiarizationAccessError(
+                    f"Hugging Face refused the speaker model ({self.PIPELINE}): accept its terms on "
+                    "huggingface.co and check the token.")
             if self.config.device == "cuda":
                 try:
                     import torch
@@ -117,11 +164,24 @@ class PyannoteDiarizer:
             if self.config.max_speakers:
                 kwargs["max_speakers"] = self.config.max_speakers
 
-        annotation = pipeline(wav_path, **kwargs)
+        out = pipeline(_load_wav(wav_path), **kwargs)
+        # pyannote 4 returns an object holding the annotation; 3.x returns it directly
+        annotation = getattr(out, "speaker_diarization", out)
         return normalize_turns(
             (seg.start, seg.end, label)
             for seg, _, label in annotation.itertracks(yield_label=True)
         )
+
+
+def _load_wav(path: str) -> dict:
+    """Our 16 kHz mono WAV in the in-memory form pyannote accepts, so it doesn't
+    need its own audio decoder (torchcodec + system ffmpeg libraries)."""
+    import torch
+
+    from .audio import read_wav
+
+    samples, rate = read_wav(path)
+    return {"waveform": torch.from_numpy(samples.copy()), "sample_rate": rate}
 
 
 def normalize_turns(raw_turns) -> list[Turn]:

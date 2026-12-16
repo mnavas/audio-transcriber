@@ -4,7 +4,46 @@ All notable changes to Audio Transcriber are recorded here.
 Format follows [Keep a Changelog](https://keepachangelog.com/); this project uses
 semantic versioning.
 
-## [Unreleased] — v0.0.0 in progress
+## [0.1.0] — 2026-12-16 — Desktop app
+
+### Added
+- **New desktop app** (`gui/app.py`), replacing the minimal GUI scaffold:
+  - **Adding recordings:** drop recordings or folders, and they're transcribed one
+    after another. Each shows its status, a progress bar and an estimate of the time left.
+  - **Live transcript:** lines stream in as they're recognised.
+  - **Playback:** click a line to play from there; the line being played is highlighted
+    and followed. Play/pause, ±5 s skips and 0.75×–2× speed.
+  - **Speaker names:** renaming applies everywhere, exports included.
+  - **Corrections:** double-click a line to fix its text (marked ✎).
+  - **Search** with highlighted matches.
+  - **Export** to TXT/SRT/VTT/JSON, or copy all the text.
+  - **Options:** language (auto / es / en / ja), accuracy (Fast / Balanced / Best →
+    small / medium / large-v3) and speaker labels with an optional number of people.
+  - **First-run notices:** the model download and the speaker-label token setup are
+    explained when they happen. If speaker labels fail, the transcript is kept and
+    "Add speaker labels" runs only that step later.
+  - **Saved between runs** in `~/.local/share/audio-transcriber/`.
+  - **Interrupted runs:** a run stopped by closing the app comes back as "Stopped",
+    ready to start again.
+- **Installer like the other apps:** `setup-venv.sh` (CPU-only torch), a
+  self-repairing `run.sh`, `install-desktop.sh` (app-grid launcher + icon, `--remove`).
+- `Transcript.from_dict`, `audio.read_wav`; pipeline callbacks for stages, streamed
+  segments and cancelling.
+- Tests for the app's saved transcripts.
+
+### Changed
+- **Audio decoding:** audio goes to faster-whisper and pyannote as samples in memory.
+  Their own decoders (PyAV, torchcodec) broke on current versions.
+- **pyannote.audio 4 support:** uses `speaker-diarization-community-1` with the `token`
+  argument (3.x keeps `speaker-diarization-3.1`). The token can also come from
+  `~/.config/audio-transcriber/hf_token`.
+- **Clearer error:** a missing or refused speaker-model download now raises
+  `DiarizationAccessError` with a plain explanation.
+- **requirements.txt** now includes the CPU torch index, full PySide6 (playback needs
+  QtMultimedia) and pytest.
+- Built and tested on Python 3.14.
+
+## [Unreleased] — v0.0.0 history
 
 ### 2026-10-23 — Project kickoff + core implementation
 

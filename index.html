@@ -130,6 +130,10 @@
     }
 
     /* Transcript mockup — a diarized, multilingual conversation */
+    .app-shot { max-width: 1040px; margin: 3rem auto 0; }
+    .app-shot img { width: 100%; height: auto; border-radius: 14px; display: block;
+      box-shadow: 0 24px 60px rgba(30, 27, 75, 0.28), 0 0 0 1px rgba(79, 70, 229, 0.15); }
+    .app-shot figcaption { margin-top: 0.9rem; color: var(--gray-600); font-size: 0.9rem; text-align: center; }
     .transcript-mock {
       margin: 3rem auto 0; max-width: 620px; text-align: left;
       background: var(--white); border-radius: var(--radius);
@@ -426,7 +430,7 @@
 <section class="hero">
   <div class="hero-badge">🎙 Open source · Offline · Desktop + CLI</div>
   <h1>Turn conversations into<br/><span class="highlight">accurate text</span></h1>
-  <p>A free, fully offline transcriber for your recordings — Spanish, English, and Japanese — with speaker labels and timestamps. Powered by Whisper and pyannote, it runs entirely on your machine. No cloud, no accounts, no per-minute fees.</p>
+  <p>A free, fully offline transcriber for your recordings — Spanish, English, and Japanese — with speaker labels and timestamps. Drop a recording in, watch the text appear line by line, click any line to hear it. Powered by Whisper and pyannote, it runs entirely on your machine. No cloud, no per-minute fees.</p>
   <div class="hero-actions">
     <a href="https://github.com/mnavas/audio-transcriber" class="btn btn-primary">⬇ Get it on GitHub</a>
     <a href="#install" class="btn btn-outline">Read the docs</a>
@@ -439,38 +443,10 @@
     <span>🐍 Python · faster-whisper</span>
   </div>
 
-  <div class="transcript-mock" aria-label="Example diarized multilingual transcript">
-    <div class="waveform" aria-hidden="true">
-      <i style="height:30%"></i><i style="height:65%"></i><i style="height:45%"></i><i style="height:90%"></i>
-      <i style="height:55%"></i><i style="height:80%"></i><i style="height:35%"></i><i style="height:70%"></i>
-      <i style="height:95%"></i><i style="height:40%"></i><i style="height:60%"></i><i style="height:85%"></i>
-      <i style="height:50%"></i><i style="height:75%"></i><i style="height:30%"></i><i style="height:65%"></i>
-      <i style="height:45%"></i><i style="height:88%"></i><i style="height:38%"></i><i style="height:58%"></i>
-      <i style="height:72%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:34%"></i>
-    </div>
-    <div class="t-row">
-      <div class="t-time">00:00:02</div>
-      <div class="t-body">
-        <span class="t-speaker t-s1">Speaker 1</span>
-        <div class="t-text">Hola, ¿cómo estuvo tu fin de semana?<span class="t-lang">es</span></div>
-      </div>
-    </div>
-    <div class="t-row">
-      <div class="t-time">00:00:05</div>
-      <div class="t-body">
-        <span class="t-speaker t-s2">Speaker 2</span>
-        <div class="t-text">It was great — I finally finished editing the recording.<span class="t-lang">en</span></div>
-      </div>
-    </div>
-    <div class="t-row">
-      <div class="t-time">00:00:09</div>
-      <div class="t-body">
-        <span class="t-speaker t-s1">Speaker 1</span>
-        <div class="t-text">すごい！後で聞かせてね。<span class="t-lang">ja</span></div>
-      </div>
-    </div>
-    <div class="transcript-caption">conversation.m4a → transcript.json · 2 speakers · diarized &amp; timestamped</div>
-  </div>
+  <figure class="app-shot">
+    <img src="assets/app.jpg" alt="Audio Transcriber: a meeting transcript with named speakers, the line being played highlighted, and playback controls" width="1240" height="760" loading="eager"/>
+    <figcaption>Click any line to hear it · name the speakers · fix words · export</figcaption>
+  </figure>
 </section>
 
 <!-- FEATURES -->
@@ -514,8 +490,8 @@
 
       <div class="feature-card">
         <div class="feature-icon">🖥</div>
-        <h3>CLI and desktop GUI</h3>
-        <p>One reusable core, two ways to drive it: a scriptable command-line tool for batch jobs, and a PySide6 window to drop a file, transcribe, and export with a click.</p>
+        <h3>A desktop app made for reviewing</h3>
+        <p>Watch the transcript appear as it's recognised, click any line to play it, rename "Speaker 1" to a real name, fix a word with a double-click, search, and export. A scriptable CLI is there for batch jobs.</p>
       </div>
 
       <div class="feature-card">
@@ -613,21 +589,21 @@
         <div class="step-num">1</div>
         <div>
           <h3>Clone &amp; install</h3>
-          <p>Create a virtual environment and install the core (faster-whisper, pyannote, torch). Add <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">PySide6</code> for the GUI.</p>
+          <p>On Linux, <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">./install-desktop.sh</code> sets everything up (CPU-only, about 1–2 GB once) and adds <b>Audio Transcriber</b> to your app grid.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">2</div>
         <div>
           <h3>Enable speaker labels (once)</h3>
-          <p>Accept the pyannote model terms on Hugging Face and set <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">HF_TOKEN</code>. The weights download once, then diarization runs offline. Skip it with <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">--no-diarize</code>.</p>
+          <p>Turn on <b>Speaker labels</b> and the app walks you through a free Hugging Face token, once. The model downloads, then diarization runs offline. Plain transcripts need no account at all.</p>
         </div>
       </div>
       <div class="step">
         <div class="step-num">3</div>
         <div>
           <h3>Transcribe</h3>
-          <p>Run <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">transcribe</code> on a file or folder, or launch the GUI and drop a recording in.</p>
+          <p>Drop recordings into the app, or run <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">transcribe</code> on a file or folder.</p>
         </div>
       </div>
     </div>
@@ -637,14 +613,12 @@
 git clone https://github.com/mnavas/audio-transcriber.git
 cd audio-transcriber
 
-<span class="cm"># Install (CPU wheels by default; see README for CUDA)</span>
-python3 -m venv .venv
-source .venv/bin/activate   <span class="cm"># Windows: .venv\Scripts\activate</span>
-pip install -r requirements.txt
-pip install -e .
+<span class="cm"># Linux: install the desktop app (adds it to your app grid)</span>
+./install-desktop.sh
 
-<span class="cm"># One-time: speaker labels need a Hugging Face token</span>
-export HF_TOKEN=hf_xxxxxxxxxxxxxxxxx
+<span class="cm"># Command line too (any OS; CPU wheels by default, see README for CUDA)</span>
+./setup-venv.sh &amp;&amp; source .venv/bin/activate
+pip install -e .
 
 <span class="cm"># Transcribe a file…</span>
 transcribe interview.m4a --language ja --num-speakers 2 --format srt
@@ -652,8 +626,8 @@ transcribe interview.m4a --language ja --num-speakers 2 --format srt
 <span class="cm"># …or a whole folder, every format at once</span>
 transcribe ./recordings --format all --output-dir ./out
 
-<span class="cm"># …or use the desktop app</span>
-python -m gui.app</pre>
+<span class="cm"># …or open the desktop app with files queued</span>
+./run.sh interview.m4a</pre>
     </div>
 
     <p style="margin-top:2rem;color:var(--gray-600);font-size:0.875rem;">

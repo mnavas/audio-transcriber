@@ -76,3 +76,21 @@ def decode_to_wav(input_path: str | Path, out_path: str | Path | None = None) ->
         capture_output=True, check=True,
     )
     return out_path
+
+
+def read_wav(path: str | Path):
+    """Read a 16-bit PCM WAV (as written by :func:`decode_to_wav`) into a
+    (channels, samples) float32 numpy array plus its sample rate.
+
+    The ML libraries get samples in memory instead of a path, so they don't need
+    their own audio decoders (PyAV / torchcodec), whose versions drift easily.
+    """
+    import wave
+
+    import numpy as np
+
+    with wave.open(str(path), "rb") as w:
+        rate, channels = w.getframerate(), w.getnchannels()
+        data = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+    return data.reshape(-1, channels).T.astype(np.float32) / 32768.0, rate
+
