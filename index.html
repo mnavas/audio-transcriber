@@ -389,7 +389,8 @@
       .nav-hamburger { display: flex; }
       .hero { padding: 4rem 1.25rem 3rem; }
       .section { padding: 3.5rem 1.25rem; }
-      .specs-table th, .specs-table td { padding: 0.7rem 0.9rem; font-size: 0.8rem; }
+      .specs-table { display: block; overflow-x: auto; }
+      .specs-table th, .specs-table td { padding: 0.7rem 0.9rem; font-size: 0.8rem; white-space: nowrap; }
       .t-time { display: none; }
     }
   </style>
@@ -491,19 +492,19 @@
       <div class="feature-card">
         <div class="feature-icon">🖥</div>
         <h3>A desktop app made for reviewing</h3>
-        <p>Watch the transcript appear as it's recognised, click any line to play it, rename "Speaker 1" to a real name, fix a word with a double-click, search, and export. A scriptable CLI is there for batch jobs.</p>
+        <p>Watch the transcript appear as it's recognised. Click any line to play from there and the text follows along, at 0.75× to 2× speed. Rename "Speaker 1" to a real name, fix a word with a double-click, search with every match highlighted, and export. A scriptable CLI is there for batch jobs.</p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">📂</div>
-        <h3>Batch a whole folder</h3>
-        <p>Point it at a directory and let it transcribe every recording overnight. A failed file is reported and skipped — the batch keeps going.</p>
+        <h3>A queue for a whole folder</h3>
+        <p>Drop in several recordings or a folder and they're transcribed one after another, each with a progress bar and the time left. A failed file is reported and skipped — the queue keeps going. Close the app mid-run and it comes back as “Stopped”, ready to start again.</p>
       </div>
 
       <div class="feature-card">
         <div class="feature-icon">⚡</div>
         <h3>Fast Whisper engine</h3>
-        <p>Uses faster-whisper (CTranslate2) with int8 on CPU and float16 on GPU, auto-detected. Pick any model size from <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">tiny</code> to <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">large-v3</code>.</p>
+        <p>Uses faster-whisper (CTranslate2) with int8 on CPU and float16 on GPU, auto-detected. In the app, pick Fast, Balanced or Best; on the command line, any model size from <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">tiny</code> to <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">large-v3</code>.</p>
       </div>
 
       <div class="feature-card">
@@ -564,15 +565,15 @@
     <p class="section-sub">Transcription quality and speed scale with the Whisper model you choose. Start with <code style="color:#A5B4FC;font-family:'JetBrains Mono',monospace;">medium</code>; reach for <code style="color:#A5B4FC;font-family:'JetBrains Mono',monospace;">large-v3</code> for the best accuracy on Japanese and noisy audio.</p>
 
     <table class="specs-table">
-      <tr><th>Whisper model</th><th>Relative speed</th><th>Accuracy</th><th>Good for</th></tr>
-      <tr><td>tiny / base</td><td>Fastest</td><td>Basic</td><td>Quick drafts, clean audio</td></tr>
-      <tr><td>small</td><td>Fast</td><td>Good</td><td>Everyday CPU use</td></tr>
-      <tr><td>medium</td><td>Moderate</td><td>Great</td><td>Default — balanced</td></tr>
-      <tr><td>large-v3</td><td>Slowest</td><td>Best</td><td>Japanese, noisy / overlapping speech</td></tr>
+      <tr><th>Whisper model</th><th>In the app</th><th>Relative speed</th><th>Accuracy</th><th>Good for</th></tr>
+      <tr><td>tiny / base</td><td>CLI only</td><td>Fastest</td><td>Basic</td><td>Quick drafts, clean audio</td></tr>
+      <tr><td>small</td><td>Fast</td><td>Fast</td><td>Good</td><td>Everyday CPU use</td></tr>
+      <tr><td>medium</td><td>Balanced</td><td>Moderate</td><td>Great</td><td>Default — balanced</td></tr>
+      <tr><td>large-v3</td><td>Best</td><td>Slowest</td><td>Best</td><td>Japanese, noisy / overlapping speech</td></tr>
     </table>
 
     <p class="specs-note">
-      Languages: <strong style="color:#E7E5E2;">Spanish (es)</strong>, <strong style="color:#E7E5E2;">English (en)</strong>, <strong style="color:#E7E5E2;">Japanese (ja)</strong>, or auto-detect. Engine: faster-whisper (CTranslate2), int8 on CPU / float16 on GPU. Diarization: pyannote <code style="color:#A5B4FC;font-family:'JetBrains Mono',monospace;">speaker-diarization-3.1</code> (a one-time Hugging&nbsp;Face model download, then fully offline). Outputs: txt, srt, vtt, json.
+      Languages: <strong style="color:#E7E5E2;">Spanish (es)</strong>, <strong style="color:#E7E5E2;">English (en)</strong>, <strong style="color:#E7E5E2;">Japanese (ja)</strong>, or auto-detect. Engine: faster-whisper (CTranslate2), int8 on CPU / float16 on GPU. Diarization: pyannote <code style="color:#A5B4FC;font-family:'JetBrains Mono',monospace;">speaker-diarization-community-1</code> (pyannote&nbsp;4; <code style="color:#A5B4FC;font-family:'JetBrains Mono',monospace;">3.1</code> on pyannote&nbsp;3), a one-time Hugging&nbsp;Face model download, then fully offline. If speaker labels fail, the transcript is kept and you can add them later. Outputs: txt, srt, vtt, json.
     </p>
   </div>
 </section>
@@ -582,7 +583,7 @@
   <div class="section-inner">
     <div class="section-label">Installation</div>
     <h2 class="section-title">Up and running in minutes</h2>
-    <p class="section-sub">Python 3.11+, Linux / macOS / Windows. You'll also need ffmpeg on your PATH.</p>
+    <p class="section-sub">Python 3.11+ (tested up to 3.14), Linux / macOS / Windows. You'll also need ffmpeg on your PATH.</p>
 
     <div class="steps">
       <div class="step">
@@ -656,7 +657,7 @@ transcribe ./recordings --format all --output-dir ./out
       <div class="contribute-card">
         <div class="icon">💡</div>
         <h3>Suggest a feature</h3>
-        <p>Want another language, live mic input, or a transcript editor? Open a feature request and describe it.</p>
+        <p>Want another language, live mic input, or a new export format? Open a feature request and describe it.</p>
         <a href="https://github.com/mnavas/audio-transcriber/issues" target="_blank">Request a feature →</a>
       </div>
       <div class="contribute-card">
