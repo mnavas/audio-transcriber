@@ -7,10 +7,14 @@ from __future__ import annotations
 
 import shutil
 import subprocess
+import sys
 import tempfile
 from pathlib import Path
 
 TARGET_SAMPLE_RATE = 16_000
+
+# Without this, Windows flashes a black console window for each ffmpeg call.
+_QUIET = {"creationflags": subprocess.CREATE_NO_WINDOW} if sys.platform == "win32" else {}
 
 # Input container/extensions we advertise support for (ffmpeg decodes far more).
 AUDIO_EXTENSIONS = {
@@ -30,7 +34,8 @@ def ensure_ffmpeg() -> str:
         raise FFmpegNotFound(
             "ffmpeg was not found on PATH. Install it first:\n"
             "  Debian/Ubuntu: sudo apt install ffmpeg\n"
-            "  macOS:         brew install ffmpeg"
+            "  macOS:         brew install ffmpeg (or run install.command again)\n"
+            "  Windows:       run install.bat again"
         )
     return path
 
@@ -44,7 +49,7 @@ def probe_duration(input_path: str | Path) -> float | None:
         out = subprocess.run(
             [ffprobe, "-v", "error", "-show_entries", "format=duration",
              "-of", "default=noprint_wrappers=1:nokey=1", str(input_path)],
-            capture_output=True, text=True, check=True,
+            capture_output=True, text=True, check=True, **_QUIET,
         )
         return float(out.stdout.strip())
     except (subprocess.CalledProcessError, ValueError):
@@ -73,7 +78,7 @@ def decode_to_wav(input_path: str | Path, out_path: str | Path | None = None) ->
         [ffmpeg, "-y", "-i", str(input_path),
          "-ac", "1", "-ar", str(TARGET_SAMPLE_RATE), "-vn",
          "-c:a", "pcm_s16le", str(out_path)],
-        capture_output=True, check=True,
+        capture_output=True, check=True, **_QUIET,
     )
     return out_path
 

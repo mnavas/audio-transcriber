@@ -31,3 +31,6 @@ out/
 
 # Secrets (e.g. HF_TOKEN in a local env file)
 .env
+
+# what the Windows/Mac installer downloads
+.tools/
