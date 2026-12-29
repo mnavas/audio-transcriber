@@ -36,18 +36,43 @@ time left.
 - Transcripts, speaker names and corrections are kept between runs in
   `~/.local/share/audio-transcriber/`; nothing is written next to your recordings.
 
-### Install as an app (Linux)
+## Install as an app
+
+**Windows 10 or 11**
+
+1. [Download the ZIP](https://github.com/mnavas/audio-transcriber/archive/refs/heads/main.zip), right-click it, choose **Extract All**, and put the folder where it can stay.
+2. Double-click **install.bat**. If Windows says it protected your PC, click **More info**, then **Run anyway**.
+3. Open **Audio Transcriber** from the Start menu.
+
+**Mac**
+
+In Terminal:
 
 ```bash
-./install-desktop.sh            # adds "Audio Transcriber" to your app grid
-./install-desktop.sh --remove   # removes the launcher (keeps your transcripts)
+curl -fsSL https://github.com/mnavas/audio-transcriber/archive/main.tar.gz | tar xz && bash audio-transcriber-main/install.command
 ```
 
-It builds its own Python environment (`setup-venv.sh`, CPU-only torch — about
-1–2 GB to download, once) and the launcher (`run.sh`) rebuilds it by itself if a
-system Python upgrade ever breaks it. You need **ffmpeg** (`sudo apt install ffmpeg`).
+Then press ⌘ Space, type **Audio Transcriber** and press Return.
 
-## Prerequisites
+**Linux**
+
+```bash
+git clone https://github.com/mnavas/audio-transcriber.git
+cd audio-transcriber
+sudo apt install ffmpeg
+./install-desktop.sh
+```
+
+On Windows and Mac the installer brings its own Python and ffmpeg and keeps everything inside
+this folder (`.tools` and `.venv`). To update, do the same steps again. To take the icon away,
+run `install.bat --remove` or `bash install.command --remove`; then delete the folder.
+It downloads about 1–2 GB, once. On a Mac it needs Apple Silicon (M1 or newer): PyTorch is no
+longer made for Intel Macs.
+
+On Linux, `./install-desktop.sh --remove` removes the launcher and keeps your transcripts, and
+`run.sh` rebuilds the environment by itself if a system Python upgrade breaks it.
+
+## Prerequisites (by hand only)
 
 - **Python 3.11+**
 - **ffmpeg** on your PATH (`sudo apt install ffmpeg` / `brew install ffmpeg`)

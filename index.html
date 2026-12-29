@@ -433,10 +433,11 @@
   <h1>Turn conversations into<br/><span class="highlight">accurate text</span></h1>
   <p>A free, fully offline transcriber for your recordings — Spanish, English, and Japanese — with speaker labels and timestamps. Drop a recording in, watch the text appear line by line, click any line to hear it. Powered by Whisper and pyannote, it runs entirely on your machine. No cloud, no per-minute fees.</p>
   <div class="hero-actions">
-    <a href="https://github.com/mnavas/audio-transcriber" class="btn btn-primary">⬇ Get it on GitHub</a>
-    <a href="#install" class="btn btn-outline">Read the docs</a>
+    <a href="#install" class="btn btn-primary">⬇ Install it</a>
+    <a href="https://github.com/mnavas/audio-transcriber#readme" class="btn btn-outline">Read the docs</a>
   </div>
   <div class="hero-meta">
+    <span>💻 Windows · Mac · Linux</span>
     <span>🔒 100% offline</span>
     <span>🗣 ES · EN · JA</span>
     <span>👥 Speaker labels</span>
@@ -583,52 +584,56 @@
   <div class="section-inner">
     <div class="section-label">Installation</div>
     <h2 class="section-title">Up and running in minutes</h2>
-    <p class="section-sub">Python 3.11+ (tested up to 3.14), Linux / macOS / Windows. You'll also need ffmpeg on your PATH.</p>
+    <p class="section-sub">Pick your computer.</p>
 
-    <div class="steps">
-      <div class="step">
-        <div class="step-num">1</div>
-        <div>
-          <h3>Clone &amp; install</h3>
-          <p>On Linux, <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">./install-desktop.sh</code> sets everything up (CPU-only, about 1–2 GB once) and adds <b>Audio Transcriber</b> to your app grid.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">2</div>
-        <div>
-          <h3>Enable speaker labels (once)</h3>
-          <p>Turn on <b>Speaker labels</b> and the app walks you through a free Hugging Face token, once. The model downloads, then diarization runs offline. Plain transcripts need no account at all.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div class="step-num">3</div>
-        <div>
-          <h3>Transcribe</h3>
-          <p>Drop recordings into the app, or run <code style="font-size:0.8rem;background:var(--gray-100);padding:1px 5px;border-radius:4px;">transcribe</code> on a file or folder.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="code-block">
-      <pre><span class="cm"># Clone the repository</span>
-git clone https://github.com/mnavas/audio-transcriber.git
+    <!-- install steps per system -->
+    <style>
+.os-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.1rem;margin-top:2.2rem;text-align:left}
+.os-card{min-width:0;background:#fff;color:#1f2430;border:1px solid #e3e3ea;border-radius:14px;padding:1.35rem 1.4rem;font-size:.92rem;line-height:1.55}
+.os-card h3{font-size:1.1rem;font-weight:700;margin:0 0 .8rem;color:#1f2430}
+.os-card ol{margin:0;padding-left:1.25rem;list-style:decimal}.os-card li{margin:0 0 .65rem;padding-left:.15rem;color:#1f2430}
+.os-card a:not(.os-dl){color:#4F46E5;text-decoration:underline}
+.os-grid a.os-dl{display:inline-block;background:#4F46E5;color:#fff;font-weight:700;padding:.55rem 1rem;border-radius:9px;text-decoration:none}
+.os-grid a.os-dl:hover{filter:brightness(1.08)}
+.os-cmd{display:block;position:relative;margin:.55rem 0 0;background:#0D1117;border-radius:9px;padding:.75rem .85rem 2.7rem}
+.os-cmd code{display:block;background:none;border:0;padding:0;color:#E6EDF3;font:.78rem/1.6 'JetBrains Mono','Geist Mono',ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.os-cmd button{position:absolute;right:.5rem;bottom:.5rem;min-height:32px;background:#30363D;color:#fff;border:0;border-radius:7px;padding:.3rem .8rem;font:600 .78rem system-ui,sans-serif;cursor:pointer}
+.os-cmd button:hover{background:#484F58}
+.os-note{margin-top:1.1rem;font-size:.9rem;line-height:1.6;color:inherit;max-width:78ch}
+</style>
+    <div class="os-grid">
+      <div class="os-card"><h3>Windows</h3><ol>
+        <li><a class='os-dl' href='https://github.com/mnavas/audio-transcriber/archive/refs/heads/main.zip'>Download for Windows</a></li>
+        <li>Right-click the file, choose <b>Extract All</b>, and put the folder where it can stay.</li>
+        <li>In the folder, double-click <b>install.bat</b>. If Windows says it protected your PC, click <b>More info</b>, then <b>Run anyway</b>.</li>
+        <li>Open <b>Audio Transcriber</b> from the Start menu or your desktop.</li>
+      </ol></div>
+      <div class="os-card"><h3>Mac</h3><ol>
+        <li>Open <b>Terminal</b> (press ⌘ Space and type its name).</li>
+        <li>Paste this line and press Return:<span class='os-cmd'><code>curl -fsSL https://github.com/mnavas/audio-transcriber/archive/main.tar.gz | tar xz &amp;&amp; bash audio-transcriber-main/install.command</code><button type='button' data-copied='Copied'>Copy</button></span></li>
+        <li>Press ⌘ Space, type <b>Audio Transcriber</b> and press Return.</li>
+      </ol></div>
+      <div class="os-card"><h3>Linux</h3><ol>
+        <li>In a terminal:<span class='os-cmd'><code>git clone https://github.com/mnavas/audio-transcriber.git
 cd audio-transcriber
+sudo apt install ffmpeg
+./install-desktop.sh</code><button type='button' data-copied='Copied'>Copy</button></span></li>
+        <li>Open <b>Audio Transcriber</b> from your apps.</li>
+      </ol></div>
+    </div>
+    <p class="os-note"><b>No setup needed.</b> The installer brings its own Python and ffmpeg and keeps everything inside the app’s folder. It downloads about 1–2 GB, once. Windows 10 or 11 (64-bit); a Mac with Apple Silicon (M1 or newer) and macOS 14 or newer. To update, do the same steps again.</p>
+    <script>document.querySelectorAll('.os-cmd button').forEach(b=>b.addEventListener('click',()=>navigator.clipboard.writeText(b.previousElementSibling.textContent).then(()=>{const t=b.textContent;b.textContent=b.dataset.copied;setTimeout(()=>b.textContent=t,1600)})))</script>
 
-<span class="cm"># Linux: install the desktop app (adds it to your app grid)</span>
-./install-desktop.sh
+    <h3 style="margin-top:2.6rem;font-size:1.1rem;">Speaker labels, once</h3>
+    <p style="font-size:0.92rem;color:var(--gray-600);max-width:78ch;">Turn on <b>Speaker labels</b> and the app walks you through a free Hugging Face token. The model downloads once, then it runs offline. Plain transcripts need no account at all.</p>
 
-<span class="cm"># Command line too (any OS; CPU wheels by default, see README for CUDA)</span>
-./setup-venv.sh &amp;&amp; source .venv/bin/activate
-pip install -e .
+    <h3 style="margin-top:2rem;font-size:1.1rem;">From the command line</h3>
+    <div class="code-block" style="margin-top:0.8rem;">
+      <pre><span class="cm"># In the app's folder, after installing. On Windows: .venv\Scripts\python -m cli.main …</span>
+.venv/bin/python -m cli.main interview.m4a --language ja --num-speakers 2 --format srt
 
-<span class="cm"># Transcribe a file…</span>
-transcribe interview.m4a --language ja --num-speakers 2 --format srt
-
-<span class="cm"># …or a whole folder, every format at once</span>
-transcribe ./recordings --format all --output-dir ./out
-
-<span class="cm"># …or open the desktop app with files queued</span>
-./run.sh interview.m4a</pre>
+<span class="cm"># A whole folder, every format at once</span>
+.venv/bin/python -m cli.main ./recordings --format all --output-dir ./out</pre>
     </div>
 
     <p style="margin-top:2rem;color:var(--gray-600);font-size:0.875rem;">
